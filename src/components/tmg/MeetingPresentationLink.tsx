@@ -1,4 +1,4 @@
-import { openWebPresentation, type MeetingAsset } from '../../lib/tmg'
+import { openWebPresentation, type MeetingAsset } from '../../lib/meetings'
 
 /** Opens a self-contained HTML presentation in a new tab. */
 export default function MeetingPresentationLink({ presentation }: { presentation: MeetingAsset }) {

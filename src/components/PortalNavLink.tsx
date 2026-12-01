@@ -1,7 +1,7 @@
 import { Component } from '@geajs/core'
 import navStore from '../stores/nav-store'
 
-/** One link in the header portal group (TMG, future patient/investigator areas, etc.). */
+/** One link in the header portal group (login / Trial Team / TMG, etc.). */
 export default class PortalNavLink extends Component {
   declare props: {
     href: string

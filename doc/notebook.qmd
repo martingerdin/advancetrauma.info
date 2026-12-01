@@ -1,0 +1,9 @@
+# Project notebook
+
+Running log of decisions and next steps.
+
+## Log
+
+### 2026-12-01
+
+- Adopted the project template while preserving existing content and paths.

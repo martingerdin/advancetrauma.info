@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "title": "ADVANCE TRAUMA",
+  "category": "research",
+  "status": "active",
+  "parentProject": "",
+  "projectType": "Trial website",
+  "stage": "",
+  "description": "The Gea and Vite website for ADVANCE TRAUMA presents participating sites and trial meeting updates.",
+  "team": "",
+  "dataAndApprovals": "",
+  "setup": "",
+  "readmeSections": {
+    "omit": [
+      "stage",
+      "team",
+      "dataAndApprovals",
+      "setup",
+      "unknowns"
+    ],
+    "confirmed": true
+  },
+  "agentInstructions": [],
+  "folders": [
+    {
+      "path": "src",
+      "description": "Website source, including views, components and styles."
+    },
+    {
+      "path": "public",
+      "description": "Static website assets and presentations."
+    },
+    {
+      "path": "scripts",
+      "description": "Website maintenance scripts."
+    }
+  ],
+  "unknowns": [],
+  "inferences": [
+    "README.md, package.json and vite.config.ts identify the website and its tooling. The research category reflects the website's trial subject, not a claim that this repository manages the trial itself.",
+    "Status is the schema default, not an independently verified website or trial status."
+  ],
+  "existingReadmeSha256": "5939d68d0062f1f87de7e5422a4606eee1bc3c00fa61570f9703dc8afc993977",
+  "templateFingerprint": "ddb256c1f9f97b809448c3c4d781810f44de6acf000ba5f71d4eaf74fe309500"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "operation": "convert-project-repo",
+  "builderVersion": "2026.11.14.1",
+  "existingReadmeSha256": "5939d68d0062f1f87de7e5422a4606eee1bc3c00fa61570f9703dc8afc993977",
+  "createdAt": "2026-12-01T16:30:45.053Z",
+  "templateDir": "/Users/martin/Documents/new-project-template",
+  "templateFingerprint": "ddb256c1f9f97b809448c3c4d781810f44de6acf000ba5f71d4eaf74fe309500",
+  "inputBriefPath": "/Users/martin/Documents/project-briefs/advancetrauma-info-conversion.json",
+  "inputBriefSha256": "af03887ca6444a02afa58dd11d4563ac5a7527ffa7f71c1ab36fb55cd949ab0a",
+  "inputBrief": "{\n  \"schemaVersion\": 1,\n  \"title\": \"ADVANCE TRAUMA\",\n  \"category\": \"research\",\n  \"projectType\": \"Trial website\",\n  \"description\": \"The Gea and Vite website for ADVANCE TRAUMA presents participating sites and trial meeting updates.\",\n  \"existingReadmeSha256\": \"5939d68d0062f1f87de7e5422a4606eee1bc3c00fa61570f9703dc8afc993977\",\n  \"folders\": [\n    {\"path\": \"src\", \"description\": \"Website source, including views, components and styles.\"},\n    {\"path\": \"public\", \"description\": \"Static website assets and presentations.\"},\n    {\"path\": \"scripts\", \"description\": \"Website maintenance scripts.\"}\n  ],\n  \"readmeSections\": {\"omit\": [\"stage\", \"team\", \"dataAndApprovals\", \"setup\", \"unknowns\"], \"confirmed\": true},\n  \"inferences\": [\n    \"README.md, package.json and vite.config.ts identify the website and its tooling. The research category reflects the website's trial subject, not a claim that this repository manages the trial itself.\",\n    \"Status is the schema default, not an independently verified website or trial status.\"\n  ]\n}\n",
+  "planHash": "ba6712de9c4d38610cb95ef724f3dd14cf3f2883c4596ff779f861b6cd62f631",
+  "changedFiles": [
+    {
+      "path": "README.md",
+      "beforeSha256": "5939d68d0062f1f87de7e5422a4606eee1bc3c00fa61570f9703dc8afc993977",
+      "afterSha256": "269df8d5832c0be05fe356e6379a00ba8ad7f3874ff1c455dfc12cda42dc559e"
+    },
+    {
+      "path": "AGENTS.md",
+      "beforeSha256": null,
+      "afterSha256": "5c1c26c8ffce2beb9adacb689a63c229551aa5077d8b82533a655512504425ad"
+    },
+    {
+      "path": "doc/notebook.qmd",
+      "beforeSha256": null,
+      "afterSha256": "5e437fd8a6df931212afc1773a99343d72fb473af4f5060767fb3847114803da"
+    },
+    {
+      "path": ".gitignore",
+      "beforeSha256": "735093c6a59a9f24b509e4c258e9091fe9b37124e5d8c7e21bb7c7fe7043212d",
+      "afterSha256": "39d8ede799b30fb5d52cd6a2d64f1500aed788193c29e8aae7e8ed67d4239510"
+    }
+  ],
+  "preservedContent": "Existing meeting folders and other project files were not moved, copied, or rewritten. Git metadata was not modified."
+}

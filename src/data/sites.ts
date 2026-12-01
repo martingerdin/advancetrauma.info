@@ -37,6 +37,7 @@ export type SiteBatchInfo = {
   title: string
   /** Inclusive start month as YYYY-MM */
   start?: string
+
   /** Inclusive end month as YYYY-MM */
   end?: string
   /** Explicit status; when set, overrides date-derived status */
@@ -155,6 +156,51 @@ const siteInputs: SiteInput[] = [
     pi: 'Jaspal Singh',
     coordinators: 'Muskaan Katyal',
   },
+  {
+    name: 'SKIMS Soura',
+    city: 'Srinagar',
+    state: 'Jammu and Kashmir',
+    website: 'https://www.skims.ac.in/',
+    location: { lat: 34.135671, lng: 74.801166 },
+    batch: '3',
+    pi: 'Rouf A Wani',
+  },
+  {
+    name: 'SMHS Hospital, Government Medical College',
+    city: 'Srinagar',
+    state: 'Jammu and Kashmir',
+    website: 'https://www.gmcs.ac.in/Hospital.aspx?id=IcAZzO4amRY=',
+    location: { lat: 34.08616, lng: 74.79731 },
+    batch: '3',
+    pi: 'Arshad Rashid',
+  },
+  {
+    name: 'Postgraduate Institute of Medical Education and Research (PGIMER)',
+    city: 'Chandigarh',
+    state: 'Chandigarh',
+    website: 'https://pgimer.edu.in/',
+    location: { lat: 30.766, lng: 76.7754 },
+    batch: '3',
+    pi: 'Ashish Gupta',
+  },
+  {
+    name: 'Government Medical College, Patiala',
+    website: 'https://gmcpatiala.edu.in/',
+    location: { lat: 30.3281, lng: 76.3862 },
+    city: 'Patiala',
+    state: 'Punjab',
+    batch: '3',
+    pi: 'Ashwani Kumar',
+  },
+  {
+    name: 'Medical College and Hospital, Kolkata',
+    city: 'Kolkata',
+    state: 'West Bengal',
+    website: 'https://www.medicalcollegekolkata.in/',
+    location: { lat: 22.5736, lng: 88.3619 },
+    batch: '3',
+    pi: 'Uttam Mondal',
+  },
 ]
 
 export const participatingSites: ParticipatingSite[] = siteInputs.map(withPeople)
@@ -162,7 +208,7 @@ export const participatingSites: ParticipatingSite[] = siteInputs.map(withPeople
 /**
  * Batch windows follow the protocol: each batch runs 13 months with an
  * anticipated 6-month overlap, starting from the trial start (Feb 2025).
- * Batches 3–6 are listed before sites are confirmed; status is set explicitly.
+ * Status is set explicitly for batches without confirmed dates.
  */
 export const siteBatches: SiteBatchInfo[] = [
   {
@@ -182,8 +228,9 @@ export const siteBatches: SiteBatchInfo[] = [
   {
     id: '3',
     title: 'Batch 3',
-    status: 'starting',
-    sites: [],
+    start: '2026-11', // Sites started the week of 16 November.
+    status: 'ongoing',
+    sites: participatingSites.filter((site) => site.batch === '3'),
   },
   {
     id: '4',

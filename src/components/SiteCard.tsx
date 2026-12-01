@@ -21,6 +21,7 @@ export default class SiteCard extends Component {
           <span class="site-card__city">{site.city}</span>
         </summary>
         <div class="site-card__panel">
+
           <p class="site-card__pi">
             {site.investigatorNames.map((name) => (
               <SitePersonLink key={name} name={name} />

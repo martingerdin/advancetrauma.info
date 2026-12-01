@@ -1,7 +1,7 @@
 import { Component } from '@geajs/core'
 import { footer } from '../data/content'
-import { portals } from '../data/portals'
 import navStore from '../stores/nav-store'
+import membersAuthStore from '../stores/members-auth-store'
 import HeaderSignOut from './HeaderSignOut'
 import PortalNavLink from './PortalNavLink'
 import SectionNavLink from './SectionNavLink'
@@ -55,7 +55,7 @@ export default class SiteHeader extends Component {
               {footer.navigate.map((item) => (
                 <SectionNavLink key={item.id} href={item.href} id={item.id} label={item.label} />
               ))}
-              {portals.map((portal, index) => (
+              {membersAuthStore.portals.map((portal, index) => (
                 <PortalNavLink
                   key={portal.id}
                   href={portal.href}

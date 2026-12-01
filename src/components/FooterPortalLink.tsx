@@ -1,6 +1,6 @@
 import { Component } from '@geajs/core'
 
-/** Portal area link (e.g. TMG) in the footer navigate list. */
+/** Portal area link (login / Trial Team / TMG) in the footer navigate list. */
 export default class FooterPortalLink extends Component {
   declare props: {
     href: string

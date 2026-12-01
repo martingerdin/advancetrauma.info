@@ -1,20 +1,21 @@
-import type { MeetingSummary } from '../../lib/tmg'
-import tmgStore from '../../stores/tmg-store'
+import type { MeetingSummary } from '../../lib/meetings'
+import meetingsStore from '../../stores/meetings-store'
 
-/** One meeting in the TMG sidebar list. */
+/** One meeting in the sidebar list. */
 export default function MeetingListItem({ meeting }: { meeting: MeetingSummary }) {
   return (
     <li>
       <button
         type="button"
         class={
-          tmgStore.selectedMeetingId === meeting.id
+          meetingsStore.selectedKey === meeting.key
             ? 'tmg-meeting-list__item tmg-meeting-list__item--active'
             : 'tmg-meeting-list__item'
         }
-        click={() => tmgStore.selectMeeting(meeting.id)}
+        click={() => meetingsStore.selectMeeting(meeting.key)}
       >
-        {meeting.dateLabel}
+        <span class="tmg-meeting-list__item-date">{meeting.dateLabel}</span>
+        <span class="tmg-meeting-list__item-group">{meeting.groupLabel}</span>
       </button>
     </li>
   )

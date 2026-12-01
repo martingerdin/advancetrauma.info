@@ -5,10 +5,26 @@ import { sanitizeMeetingHtml } from './sanitize-html'
 const GITHUB_OWNER = 'martingerdin'
 const GITHUB_REPO = 'advance-trauma-trial'
 const GITHUB_TREE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/main?recursive=1`
-const TMG_PREFIX = 'meetings/trial-management-group/'
 const WEBSITE_MANIFEST = 'website.json'
 /** Cap remote Markdown size before parsing to limit client-side DoS. */
 const MAX_CONTENT_BYTES = 512_000
+
+export const meetingGroups = {
+  'trial-management-group': {
+    id: 'trial-management-group',
+    prefix: 'meetings/trial-management-group/',
+    label: 'Trial Management Group',
+    defaultTitle: 'TMG meeting',
+  },
+  'trial-team': {
+    id: 'trial-team',
+    prefix: 'meetings/trial-team/',
+    label: 'Trial Team',
+    defaultTitle: 'Trial Team meeting',
+  },
+} as const
+
+export type MeetingGroupId = keyof typeof meetingGroups
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -43,10 +59,18 @@ export type WebsiteFile = {
 
 export type MeetingSummary = {
   id: string
+  /** Composite id so the same folder date can exist in more than one group. */
+  key: string
+  groupId: MeetingGroupId
+  groupLabel: string
   title: string
   dateLabel: string
   repoUrl: string
   files: WebsiteFile[]
+}
+
+export function meetingKey(groupId: MeetingGroupId, id: string): string {
+  return `${groupId}:${id}`
 }
 
 export type MeetingAsset = {
@@ -62,6 +86,7 @@ export type MeetingDetail = {
   id: string
   title: string
   dateLabel: string
+  groupLabel: string
   repoUrl: string
   html: string
   renderedFileName: string | null
@@ -267,8 +292,8 @@ async function fetchText(url: string): Promise<string> {
 
 let treePromise: Promise<GitTreeResponse> | null = null
 
-function meetingIdFromManifestPath(path: string): string | null {
-  const match = path.match(new RegExp(`^${TMG_PREFIX.replaceAll('/', '\\/')}([^/]+)\\/${WEBSITE_MANIFEST}$`))
+function meetingIdFromManifestPath(prefix: string, path: string): string | null {
+  const match = path.match(new RegExp(`^${prefix.replaceAll('/', '\\/')}([^/]+)\\/${WEBSITE_MANIFEST}$`))
   return match?.[1] ?? null
 }
 
@@ -283,39 +308,48 @@ function getGitTree(): Promise<GitTreeResponse> {
   return treePromise
 }
 
-function resolveListedFile(meetingId: string, listedPath: string, blobs: GitTreeEntry[]): GitTreeEntry | undefined {
+function resolveListedFile(
+  prefix: string,
+  meetingId: string,
+  listedPath: string,
+  blobs: GitTreeEntry[],
+): GitTreeEntry | undefined {
   const relativePath = listedPath.replace(/^\.\//, '')
   if (!isSafeRelativePath(relativePath)) return undefined
 
-  const meetingRoot = `${TMG_PREFIX}${meetingId}/`
+  const meetingRoot = `${prefix}${meetingId}/`
   const fullPath = `${meetingRoot}${relativePath}`
   if (!fullPath.startsWith(meetingRoot)) return undefined
 
   return blobs.find((entry) => entry.path === fullPath)
 }
 
-export async function fetchMeetingIndex(): Promise<MeetingSummary[]> {
+export async function fetchMeetingIndex(groupId: MeetingGroupId): Promise<MeetingSummary[]> {
+  const group = meetingGroups[groupId]
   const tree = await getGitTree()
   if (tree.truncated) {
-    throw new Error('GitHub file tree was truncated; cannot list TMG meetings.')
+    throw new Error(`GitHub file tree was truncated; cannot list ${group.label} meetings.`)
   }
   const blobs = tree.tree.filter((entry) => entry.type === 'blob')
   const manifestPaths = blobs
     .map((entry) => entry.path)
-    .filter((path) => meetingIdFromManifestPath(path))
+    .filter((path) => meetingIdFromManifestPath(group.prefix, path))
 
   const meetings = await Promise.all(
     manifestPaths.map(async (manifestPath) => {
-      const id = meetingIdFromManifestPath(manifestPath)
+      const id = meetingIdFromManifestPath(group.prefix, manifestPath)
       if (!id) return null
 
       const manifest = JSON.parse(await fetchText(githubFileUrl(manifestPath, 'raw'))) as WebsiteManifest
 
       return {
         id,
-        title: manifest.title?.trim() || 'TMG meeting',
+        key: meetingKey(groupId, id),
+        groupId,
+        groupLabel: group.label,
+        title: manifest.title?.trim() || group.defaultTitle,
         dateLabel: formatMeetingDate(manifest.date, id),
-        repoUrl: githubFileUrl(`${TMG_PREFIX}${id}`, 'tree'),
+        repoUrl: githubFileUrl(`${group.prefix}${id}`, 'tree'),
         files: parseWebsiteFiles(manifest.files),
       } satisfies MeetingSummary
     }),
@@ -326,12 +360,27 @@ export async function fetchMeetingIndex(): Promise<MeetingSummary[]> {
     .sort((left, right) => right.id.localeCompare(left.id))
 }
 
-export async function fetchMeetingDetail(meeting: MeetingSummary): Promise<MeetingDetail> {
+/** Load Trial Team and Trial Management Group indexes, newest first across both. */
+export async function fetchAllMeetingIndexes(): Promise<MeetingSummary[]> {
+  const groupIds = Object.keys(meetingGroups) as MeetingGroupId[]
+  const groups = await Promise.all(groupIds.map((groupId) => fetchMeetingIndex(groupId)))
+  return groups.flat().sort((left, right) => {
+    const byDate = right.id.localeCompare(left.id)
+    if (byDate !== 0) return byDate
+    return left.groupLabel.localeCompare(right.groupLabel)
+  })
+}
+
+export async function fetchMeetingDetail(
+  groupId: MeetingGroupId,
+  meeting: MeetingSummary,
+): Promise<MeetingDetail> {
+  const group = meetingGroups[groupId]
   const tree = await getGitTree()
   const blobs = tree.tree.filter((entry) => entry.type === 'blob')
 
   const listedAssets = meeting.files.flatMap((file) => {
-    const blob = resolveListedFile(meeting.id, file.path, blobs)
+    const blob = resolveListedFile(group.prefix, meeting.id, file.path, blobs)
     if (!blob) return []
 
     const name = fileName(file.path)
@@ -358,6 +407,7 @@ export async function fetchMeetingDetail(meeting: MeetingSummary): Promise<Meeti
       id: meeting.id,
       title: meeting.title,
       dateLabel: meeting.dateLabel,
+      groupLabel: meeting.groupLabel,
       repoUrl: meeting.repoUrl,
       html: '',
       renderedFileName: null,
@@ -379,6 +429,7 @@ export async function fetchMeetingDetail(meeting: MeetingSummary): Promise<Meeti
     id: meeting.id,
     title: meeting.title,
     dateLabel: meeting.dateLabel,
+    groupLabel: meeting.groupLabel,
     repoUrl: meeting.repoUrl,
     html,
     renderedFileName: contentAsset.name,

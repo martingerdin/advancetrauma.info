@@ -7,7 +7,7 @@ const sharedOptions: Parameters<typeof DOMPurify.sanitize>[1] = {
   SANITIZE_DOM: true,
 }
 
-/** Allowlist sanitizer for HTML rendered from external Markdown (TMG notes). */
+/** Allowlist sanitizer for HTML rendered from external Markdown (meeting notes). */
 export function sanitizeMeetingHtml(dirty: string): string {
   return DOMPurify.sanitize(dirty, {
     ...sharedOptions,

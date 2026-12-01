@@ -1,10 +1,10 @@
 import { Component } from '@geajs/core'
-import type { MeetingAsset, MeetingDetail } from '../../lib/tmg'
+import type { MeetingAsset, MeetingDetail } from '../../lib/meetings'
 import MeetingAssetLink from './MeetingAssetLink'
 import MeetingHtml from './MeetingHtml'
 import MeetingPresentationLink from './MeetingPresentationLink'
 
-/** Selected TMG meeting heading, rendered notes, and listed files. */
+/** Selected meeting heading, rendered notes, and listed files. */
 export default class MeetingDetailView extends Component {
   declare props: {
     detail: MeetingDetail
@@ -26,13 +26,18 @@ export default class MeetingDetailView extends Component {
     return 'No website files from this meeting are available yet.'
   }
 
+  get metaLabel(): string {
+    const { dateLabel, groupLabel } = this.props.detail
+    return groupLabel ? `${dateLabel} · ${groupLabel}` : dateLabel
+  }
+
   template({ detail }: this['props']) {
     return (
       <section class="tmg-meeting-content">
         <div class="tmg-meeting-content__header">
           <div>
             <h2 class="tmg-meeting-content__title">{detail.title}</h2>
-            <p class="tmg-meeting-content__meta">{detail.dateLabel}</p>
+            <p class="tmg-meeting-content__meta">{this.metaLabel}</p>
           </div>
           <a
             class="tmg-meeting-content__folder-link"

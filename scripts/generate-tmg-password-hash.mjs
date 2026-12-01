@@ -17,7 +17,7 @@ async function main() {
   const readline = createInterface({ input, output })
 
   try {
-    const password = await readline.question('TMG password: ')
+    const password = await readline.question('Members area password: ')
 
     if (!password) {
       console.error('No password provided.')

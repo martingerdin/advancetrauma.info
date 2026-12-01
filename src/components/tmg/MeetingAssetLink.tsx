@@ -1,4 +1,4 @@
-import type { MeetingAsset } from '../../lib/tmg'
+import type { MeetingAsset } from '../../lib/meetings'
 
 /** Download row for a file listed in a meeting’s website.json. */
 export default function MeetingAssetLink({ asset }: { asset: MeetingAsset }) {
