@@ -164,6 +164,7 @@ const siteInputs: SiteInput[] = [
     location: { lat: 34.135671, lng: 74.801166 },
     batch: '3',
     pi: 'Rouf A Wani',
+    coordinators: 'Umaidah Farooq',
   },
   {
     name: 'SMHS Hospital, Government Medical College',
@@ -173,6 +174,7 @@ const siteInputs: SiteInput[] = [
     location: { lat: 34.08616, lng: 74.79731 },
     batch: '3',
     pi: 'Arshad Rashid',
+    coordinators: 'Tazafat Jaan',
   },
   {
     name: 'Postgraduate Institute of Medical Education and Research (PGIMER)',
@@ -182,6 +184,7 @@ const siteInputs: SiteInput[] = [
     location: { lat: 30.766, lng: 76.7754 },
     batch: '3',
     pi: 'Ashish Gupta',
+    coordinators: 'Love Jain',
   },
   {
     name: 'Government Medical College, Patiala',
@@ -191,6 +194,7 @@ const siteInputs: SiteInput[] = [
     state: 'Punjab',
     batch: '3',
     pi: 'Ashwani Kumar',
+    coordinators: 'Lakhveer Singh',
   },
   {
     name: 'Medical College and Hospital, Kolkata',
@@ -200,6 +204,7 @@ const siteInputs: SiteInput[] = [
     location: { lat: 22.5736, lng: 88.3619 },
     batch: '3',
     pi: 'Uttam Mondal',
+    coordinators: 'Sayeli Das',
   },
 ]
 
